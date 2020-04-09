@@ -28,7 +28,7 @@
 ### Calculation of velocity from pressure difference
 * Problem: The friction factor needs the Reynolds number whose formula uses the velocity - the property that is to be calculated.
 * Transforming the Darcy-Weisbach equation to  f *  w * w  = 2 * Delta p * D / L / rho, all terms depending on the velocity w are on the left hand side. If f has a sufficiently simple formula, w can be calculated.
-* Most formulas of f are valid either for laminar or turbulent flow. Thus a after calculating w the Reynolds number must be checked to validate the application of the formula for the friciotn factor f.
+* Most formulas of f are valid either for laminar or turbulent flow. Thus a after calculating w the Reynolds number must be checked to validate the application of the formula for the friction factor f.
 
 ## The basic Calculation methods:
 * Hagen-Poiseuille: fully developed, stationary and laminar flow. https://de.wikipedia.org/wiki/Darcy-Weisbach-Gleichung
@@ -38,12 +38,14 @@
 * Fanning: friction factor for laminar flow: https://en.wikipedia.org/wiki/Fanning_friction_factor
 
 ## Methods in PipeFlow.ino:
-* FrictionFactor < CalcMethod::Fanning> : Friction factor due to Fanning for laminar flow, i.e. 64/Re
-* FrictionFactor < CalcMethod::Colebrook> : Friction factor due to Colebrook for turbulent flow
-* FrictionFactor < CalcMethod::Churchill> : Friction factor due to Churchill for laminar and turbulent flow
-* PressureDifference<CalcMethod::HagenPoiseuille> : Pressure difference due to Hagen-Poiseuille, only for laminar, stationary and fully-developed flow
-* PressureDifference<CalcMethod::DarcyWeisbach> : Pressure difference due to Darcy-Weisbach for laminar and turbulent flow (if mean velocity is used for w)
-* PressureDifference<CalcMethod::Any> : Use of both methods (or may be further different ones) for calculating the pressure difference including distiction between laminar and turbulent flow.
-* MeanVelocity<CalcMethod::Colebrook> : Mean velocity due to transfored Colebrook equation
+* __FrictionFactor < CalcMethod::Fanning>__ : Friction factor due to Fanning for laminar flow, i.e. 64/Re
+* __FrictionFactor < CalcMethod::Colebrook>__ : Friction factor due to Colebrook for turbulent flow
+* __FrictionFactor < CalcMethod::Churchill>__ : Friction factor due to Churchill for laminar and turbulent flow
+* __PressureDifference<CalcMethod::HagenPoiseuille>__ : Pressure difference due to Hagen-Poiseuille, only for laminar, stationary and fully-developed flow
+* __PressureDifference<CalcMethod::DarcyWeisbach>__ : Pressure difference due to Darcy-Weisbach for laminar and turbulent flow (if mean velocity is used for w)
+* __PressureDifference<CalcMethod::Any>__ : Use of both methods (or may be further different ones) for calculating the pressure difference including distiction between laminar and turbulent flow.
+* __MeanVelocity<CalcMethod::Colebrook>__ : Mean velocity due to transfored Colebrook equation, can only be used in turbulent case
+* __MeanVelocity<CalcMethod::HagenPoiseuille>__ : Mean velocity due to transfored Hagen-Poiseuille equation for laminar flow
+* __MeanVelocity<CalcMethod::Any>__ : Coupled formulae to cover laminar and turbulent flow
 
 
