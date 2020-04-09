@@ -1,0 +1,49 @@
+# Welcome to the PipeFlow wiki!
+
+## General
+* The program calculates physical properties of a liquid or  gas streaming through a pipe. Especially it is aimed to calculate the pressure difference from fluid velocity and vice versa.
+* It may be used on the ESP 32 MCU for tranforming pressure difference coming from a sensor into fluid velocity and finally volume flow.
+* The calculation methods are essentially collected in a namespace (the use of templates requires so) where the data is mainly stored in class.
+
+## Principal approach
+### Central equation (Darcy-Weisbach)
+* Used for laminar and turbulent flow regime
+* Delta p = f * L / D * rho * w * w / 2, where:
+* Delta p : pressure difference (pressure unti like Pascal)
+* f : friction factor (dimensionless)
+* L : length of the pipe/length of the pipe part where Delta p is measured (length unit like meter)
+* D : diameter of the pipe (length unit like meter), !!! The dimeter will change, if you use a Venturi pipe for measuring
+* rho : density of the fluid (density unit like kilograms per cubic meter)
+* w : velocity of the fluid (velocity unit like meters per second)
+
+### Reynolds number
+* Fundamental property which describes the character of the flow, i.e. if it is laminar or turbulent or in the transition between them
+
+### Friction factor
+* Different approaches, 
+* Many methods are applicable for only one fluid regime, either laminar or turbulent
+* Calculation methods for both fluid regimes exist
+* Usually the friction factor depends on the _Reynols number_ and the _pipe roughness_, as the Moody chart shows: https://en.wikipedia.org/wiki/Moody_chart
+
+### Calculation of velocity from pressure difference
+* Problem: The friction factor needs the Reynolds number whose formula uses the velocity - the property that is to be calculated.
+* Transforming the Darcy-Weisbach equation to  f *  w * w  = 2 * Delta p * D / L / rho, all terms depending on the velocity w are on the left hand side. If f has a sufficiently simple formula, w can be calculated.
+* Most formulas of f are valid either for laminar or turbulent flow. Thus a after calculating w the Reynolds number must be checked to validate the application of the formula for the friciotn factor f.
+
+## The basic Calculation methods:
+* Hagen-Poiseuille: fully developed, stationary and laminar flow. https://de.wikipedia.org/wiki/Darcy-Weisbach-Gleichung
+* Darcy-Weisbach: laminar and turbulent flow. https://de.wikipedia.org/wiki/Darcy-Weisbach-Gleichung
+* Colebrook: friction factor for turbulent flow: https://de.wikipedia.org/wiki/Rohrreibungszahl
+* Churchill: friction factor for laminar and turbulent flow: https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations
+* Fanning: friction factor for laminar flow: https://en.wikipedia.org/wiki/Fanning_friction_factor
+
+## Methods in PipeFlow.ino:
+* FrictionFactor < CalcMethod::Fanning> : Friction factor due to Fanning for laminar flow, i.e. 64/Re
+* FrictionFactor < CalcMethod::Colebrook> : Friction factor due to Colebrook for turbulent flow
+* FrictionFactor < CalcMethod::Churchill> : Friction factor due to Churchill for laminar and turbulent flow
+* PressureDifference<CalcMethod::HagenPoiseuille> : Pressure difference due to Hagen-Poiseuille, only for laminar, stationary and fully-developed flow
+* PressureDifference<CalcMethod::DarcyWeisbach> : Pressure difference due to Darcy-Weisbach for laminar and turbulent flow (if mean velocity is used for w)
+* PressureDifference<CalcMethod::Any> : Use of both methods (or may be further different ones) for calculating the pressure difference including distiction between laminar and turbulent flow.
+* MeanVelocity<CalcMethod::Colebrook> : Mean velocity due to transfored Colebrook equation
+
+
