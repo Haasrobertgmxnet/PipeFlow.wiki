@@ -30,7 +30,7 @@
 
 ### Calculation of velocity from pressure difference
 * Problem: The friction factor needs the Reynolds number whose formula uses the velocity - the property that is to be calculated.
-* Transforming the Darcy-Weisbach equation to  f *  w * w  = 2 * Delta p * D / L / rho, all terms depending on the velocity w are on the left hand side. If f has a sufficiently simple formula, w can be calculated.
+* Transforming the Darcy-Weisbach equation to  <img src="https://render.githubusercontent.com/render/math?math=f \cdot w^2  = 2 * \Delta p \cdot\frac{D}{L\varrho}">, all terms depending on the velocity w are on the left hand side. If f has a sufficiently simple formula, w can be calculated.
 * Most formulas of f are valid either for laminar or turbulent flow. Thus a after calculating w the Reynolds number must be checked to validate the application of the formula for the friction factor f.
 
 ## The basic Calculation methods:
@@ -41,8 +41,8 @@
 * Fanning: friction factor for laminar flow: https://en.wikipedia.org/wiki/Fanning_friction_factor
 
 ## Methods in PipeFlow.ino:
-* __FrictionFactor < CalcMethod::Fanning>__ : Friction factor due to Fanning for laminar flow, i.e. 64/Re
-* __FrictionFactor < CalcMethod::Colebrook>__ : Friction factor due to Colebrook for turbulent flow
+* __FrictionFactor < CalcMethod::Fanning>__ : Friction factor due to Fanning for laminar flow, i.e. <img src="https://render.githubusercontent.com/render/math?math=f=\frac{64}{Re}">
+* __FrictionFactor < CalcMethod::Colebrook>__ : Friction factor due to Colebrook for turbulent flow, i.e. the implicit equation <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{\sqrt{f}}= -2 * \log_{10}(\frac{k}{3.7 D} + \frac{2.51}{Re \sqrt{f}})"> will be solved for the friction factor f
 * __FrictionFactor < CalcMethod::Churchill>__ : Friction factor due to Churchill for laminar and turbulent flow
 * __PressureDifference < CalcMethod::HagenPoiseuille>__ : Pressure difference due to Hagen-Poiseuille, only for laminar, stationary and fully-developed flow
 * __PressureDifference < CalcMethod::DarcyWeisbach>__ : Pressure difference due to Darcy-Weisbach for laminar and turbulent flow (if mean velocity is used for w)
