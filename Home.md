@@ -64,6 +64,7 @@
 * In Sourcecode: __FrictionFactor < CalcMethod::Churchill>__
 * Formula: <img src="https://render.githubusercontent.com/render/math?math=f=((\frac{8}{Re})^{12} \oplus \frac{1}{(A\oplus B)^{1.5}})^{1/12}"> where 
   - <img src="https://render.githubusercontent.com/render/math?math=A=(2.457\cdot \ln (\frac{1}{(\frac{7}{Re})^{0.9}}\oplus 0.27\cdot \frac{k}{D}))^{16}">
+  - ![A=(2.457\cdot \ln (\frac{1}{(\frac{7}{Re})^{0.9}}+ 0.27\cdot \frac{k}{D}))^{16}](https://render.githubusercontent.com/render/math?math=A%3D(2.457%5Ccdot%20%5Cln%20(%5Cfrac%7B1%7D%7B(%5Cfrac%7B7%7D%7BRe%7D)%5E%7B0.9%7D%7D%2B%200.27%5Ccdot%20%5Cfrac%7Bk%7D%7BD%7D))%5E%7B16%7D)
   - <img src="https://render.githubusercontent.com/render/math?math=B=(\frac{37530}{Re})^{16}">
 * Link: [https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations](https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations)
 
