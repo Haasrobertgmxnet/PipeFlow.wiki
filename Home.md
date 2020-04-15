@@ -32,7 +32,7 @@
 
 ### Calculation of velocity from pressure difference
 * Problem: The friction factor needs the Reynolds number whose formula uses the velocity - the property that is to be calculated.
-* Transforming the Darcy-Weisbach equation to  <img src="https://render.githubusercontent.com/render/math?math=f \cdot w^2  = 2 \cdot \Delta p \cdot\frac{D}{L\varrho}">, all terms depending on the velocity w are on the left hand side. If f has a sufficiently simple formula, w can be calculated. In fact this can be done for the implicit Colebrook equation: With <img src="https://render.githubusercontent.com/render/math?math=a^2= 2 \cdot \Delta p \cdot\frac{D}{L\varrho}"> one has <img src="https://render.githubusercontent.com/render/math?math=w\cdot\sqrt{f} = a">. Then <img src="https://render.githubusercontent.com/render/math?math=Re\cdot\sqrt{f} = a\cdot\varrho D /\eta "> and putting this into the Colebrook equation this yields <img src="https://render.githubusercontent.com/render/math?math=w=-2a\log_{10}(\frac{k}{3.7 D}\oplus \frac{2.51\cdot\eta}{a\cdot\varrho\cdot D})">
+* Transforming the Darcy-Weisbach equation to  <img src="https://render.githubusercontent.com/render/math?math=f \cdot w^2  = 2 \cdot \Delta p \cdot\frac{D}{L\varrho}">, all terms depending on the velocity w are on the left hand side. If f has a sufficiently simple formula, w can be calculated. In fact this can be done for the implicit Colebrook equation: With <img src="https://render.githubusercontent.com/render/math?math=a^2= 2 \cdot \Delta p \cdot\frac{D}{L\varrho}"> one has <img src="https://render.githubusercontent.com/render/math?math=w\cdot\sqrt{f} = a">. Then <img src="https://render.githubusercontent.com/render/math?math=Re\cdot\sqrt{f} = a\cdot\varrho D /\eta "> and putting this into the Colebrook equation this yields ![w=-2a\log_{10}(\frac{k}{3.7 D}\oplus \frac{2.51\cdot\eta}{a\cdot\varrho\cdot D})](https://render.githubusercontent.com/render/math?math=w%3D-2a%5Clog_%7B10%7D(%5Cfrac%7Bk%7D%7B3.7%20D%7D%5Coplus%20%5Cfrac%7B2.51%5Ccdot%5Ceta%7D%7Ba%5Ccdot%5Cvarrho%5Ccdot%20D%7D))
 * Most formulas of f are valid either for laminar or turbulent flow. Thus a after calculating w the Reynolds number must be checked to validate the application of the formula for the friction factor f.
 
 ## The basic Calculation methods:
@@ -55,15 +55,14 @@
 
 * Description: Friction factor due to Colebrook for turbulent flow
 * In Sourcecode: __FrictionFactor < CalcMethod::Colebrook>__
-* Formula: The implicit equation <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{\sqrt{f}}= -2 \cdot \log_{10}(\frac{k}{3.7\cdot D} \oplus \frac{2.51}{(Re \sqrt{f}})"> will be solved for the friction factor f
+* Formula: The implicit equation ![\frac{1}{\sqrt{f}}= -2 \cdot \log_{10}(\frac{k}{3.7\cdot D} + \frac{2.51}{(Re \sqrt{f}})](https://render.githubusercontent.com/render/math?math=%5Cfrac%7B1%7D%7B%5Csqrt%7Bf%7D%7D%3D%20-2%20%5Ccdot%20%5Clog_%7B10%7D(%5Cfrac%7Bk%7D%7B3.7%5Ccdot%20D%7D%20%2B%20%5Cfrac%7B2.51%7D%7B(Re%20%5Csqrt%7Bf%7D%7D)) will be solved for the friction factor f
 * Link: [https://de.wikipedia.org/wiki/Rohrreibungszahl](https://de.wikipedia.org/wiki/Rohrreibungszahl)
 
 ### Churchill friction factor
 
 * Description: Friction factor due to Churchill for laminar and turbulent flow
 * In Sourcecode: __FrictionFactor < CalcMethod::Churchill>__
-* Formula: <img src="https://render.githubusercontent.com/render/math?math=f=((\frac{8}{Re})^{12} \oplus \frac{1}{(A\oplus B)^{1.5}})^{1/12}"> where 
-  - <img src="https://render.githubusercontent.com/render/math?math=A=(2.457\cdot \ln (\frac{1}{(\frac{7}{Re})^{0.9}}\oplus 0.27\cdot \frac{k}{D}))^{16}">
+* Formula: ![f=((\frac{8}{Re})^{12} + \frac{1}{(A+ B)^{1.5}})^{1/12}](https://render.githubusercontent.com/render/math?math=f%3D((%5Cfrac%7B8%7D%7BRe%7D)%5E%7B12%7D%20%5Coplus%20%5Cfrac%7B1%7D%7B(A%5Coplus%20B)%5E%7B1.5%7D%7D)%5E%7B1%2F12%7D) where 
   - ![A=(2.457\cdot \ln (\frac{1}{(\frac{7}{Re})^{0.9}}+ 0.27\cdot \frac{k}{D}))^{16}](https://render.githubusercontent.com/render/math?math=A%3D(2.457%5Ccdot%20%5Cln%20(%5Cfrac%7B1%7D%7B(%5Cfrac%7B7%7D%7BRe%7D)%5E%7B0.9%7D%7D%2B%200.27%5Ccdot%20%5Cfrac%7Bk%7D%7BD%7D))%5E%7B16%7D)
   - <img src="https://render.githubusercontent.com/render/math?math=B=(\frac{37530}{Re})^{16}">
 * Link: [https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations](https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations)
