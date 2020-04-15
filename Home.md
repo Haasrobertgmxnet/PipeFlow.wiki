@@ -59,7 +59,7 @@
 
 * Description: Friction factor due to Churchill for laminar and turbulent flow
 * In Sourcecode: __FrictionFactor < CalcMethod::Churchill>__
-* Formula: <img src="https://render.githubusercontent.com/render/math?math=f=((\frac{8}{Re})^{12} \boldsymbol{PLUS} \frac{1}{(A\boldsymbol{PLUS}B)^{1.5}})^{1/12}"> where 
+* Formula: <img src="https://render.githubusercontent.com/render/math?math=f=((\frac{8}{Re})^{12} \boldsymbol{PLUS} \frac{1}{(A\boldsymbol{\oplus}B)^{1.5}})^{1/12}"> where 
   - <img src="https://render.githubusercontent.com/render/math?math=A=(2.457\cdot \ln (\frac{1}{(\frac{7}{Re})^{0.9}}\boldsymbol{PLUS} 0.27\cdot \frac{k}{D}))^{16}">
   - <img src="https://render.githubusercontent.com/render/math?math=B=(\frac{37530}{Re})^{16}">
 * Link: [https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations](https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations)
