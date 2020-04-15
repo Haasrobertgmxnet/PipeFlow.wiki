@@ -87,8 +87,8 @@
   - The velocity w must be calculated from dV/dt by the user.
   - Calculation of the Reynolds number Re
   - If Re <= 2300 (flow is assumed to be laminar), Fanning friction factor will be used for calculating f, Darcy-Weidbach formula for Delta p (for Delta p Hagen-Poiseuille would be also possible, if its strong assumptions are fulfilled)
-  - If Re > 2300 (flow is assumed to be turbulent), Churchill friction factor will be used for calculating f, Darcy-Weidbach formula for Delta p (for f Colebrook friction factor would be also possible)
-* Application: Pressure difference alongside a piece of a pipe shall be claculated from volume flow measurements from a sensor shall be calculated 
+  - If Re > 2300 (flow is assumed to be turbulent), Churchill friction factor will be used for calculating f, Darcy-Weisbach formula for Delta p (for f Colebrook friction factor would be also possible)
+* Application: Pressure difference alongside a piece of a pipe shall be calculated from volume flow measurements from a sensor shall be calculated 
 
 ### Scenario 1
 * Given:
