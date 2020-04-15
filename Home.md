@@ -3,6 +3,7 @@
 ## General
 * The program calculates physical properties of a liquid or  gas streaming through a pipe. Especially it is aimed to calculate the pressure difference from fluid velocity and vice versa.
 * It may be used on the ESP 32 MCU for tranforming pressure difference coming from a sensor into fluid velocity and finally volume flow.
+* It cannot be used for Arduino MCUs like AVR ATmega 328, since the code uses classes from the C++ standard library, e.g. std::function.
 * The calculation methods are essentially collected in a namespace (the use of templates requires so) where the data is mainly stored in class.
 
 ## Principal approach
@@ -42,10 +43,10 @@
 * __FrictionFactor < CalcMethod::Colebrook>__ : Friction factor due to Colebrook for turbulent flow
 * __FrictionFactor < CalcMethod::Churchill>__ : Friction factor due to Churchill for laminar and turbulent flow
 * __PressureDifference<CalcMethod::HagenPoiseuille>__ : Pressure difference due to Hagen-Poiseuille, only for laminar, stationary and fully-developed flow
-* __PressureDifference<CalcMethod::DarcyWeisbach>__ : Pressure difference due to Darcy-Weisbach for laminar and turbulent flow (if mean velocity is used for w)
-* __PressureDifference<CalcMethod::Any>__ : Use of both methods (or may be further different ones) for calculating the pressure difference including distiction between laminar and turbulent flow.
-* __MeanVelocity<CalcMethod::Colebrook>__ : Mean velocity due to transfored Colebrook equation, can only be used in turbulent case
-* __MeanVelocity<CalcMethod::HagenPoiseuille>__ : Mean velocity due to transfored Hagen-Poiseuille equation for laminar flow
-* __MeanVelocity<CalcMethod::Any>__ : Coupled formulae to cover laminar and turbulent flow
+* __PressureDifference < CalcMethod::DarcyWeisbach>__ : Pressure difference due to Darcy-Weisbach for laminar and turbulent flow (if mean velocity is used for w)
+* __PressureDifference < CalcMethod::Any>__ : Use of both methods (or may be further different ones) for calculating the pressure difference including distiction between laminar and turbulent flow.
+* __MeanVelocity < CalcMethod::Colebrook>__ : Mean velocity due to transfored Colebrook equation, can only be used in turbulent case
+* __MeanVelocity < CalcMethod::HagenPoiseuille>__ : Mean velocity due to transfored Hagen-Poiseuille equation for laminar flow
+* __MeanVelocity < CalcMethod::Any>__ : Coupled formulae to cover laminar and turbulent flow
 
 
