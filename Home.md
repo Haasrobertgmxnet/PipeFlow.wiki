@@ -4,6 +4,7 @@
 * The program calculates physical properties of a liquid or  gas streaming through a pipe. Especially it is aimed to calculate the pressure difference from fluid velocity and vice versa.
 * It may be used on the ESP 32 MCU for tranforming pressure difference coming from a sensor into fluid velocity and finally volume flow.
 * It cannot be used for Arduino MCUs like AVR ATmega 328, since the code uses classes from the C++ standard library, e.g. std::function.
+* The classes and namespaces defined in codelines 1 to 324 may be also used for C++ desktop applications. For this purpose the setup()- and loop()-functions have to be replaced by a main()-routine.
 * The calculation methods are essentially collected in a namespace (the use of templates requires so) where the data is mainly stored in class.
 
 ## Principal approach
