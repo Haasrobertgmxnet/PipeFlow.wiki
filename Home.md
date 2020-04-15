@@ -11,7 +11,6 @@
 ### Central equation (Darcy-Weisbach)
 * Used for laminar and turbulent flow regime
 * <img src="https://render.githubusercontent.com/render/math?math=\Delta p = f \cdot \frac{L}{D} \cdot \varrho \cdot \frac{w^2}{2}">, where:
-* Delta p = f * L / D * rho * w * w / 2, where:
 * Delta p : pressure difference (pressure unti like Pascal)
 * f : friction factor (dimensionless)
 * L : length of the pipe/length of the pipe part where Delta p is measured (length unit like meter)
@@ -30,7 +29,7 @@
 
 ### Calculation of velocity from pressure difference
 * Problem: The friction factor needs the Reynolds number whose formula uses the velocity - the property that is to be calculated.
-* Transforming the Darcy-Weisbach equation to  <img src="https://render.githubusercontent.com/render/math?math=f \cdot w^2  = 2 * \Delta p \cdot\frac{D}{L\varrho}">, all terms depending on the velocity w are on the left hand side. If f has a sufficiently simple formula, w can be calculated.
+* Transforming the Darcy-Weisbach equation to  <img src="https://render.githubusercontent.com/render/math?math=f \cdot w^2  = 2 \cdot \Delta p \cdot\frac{D}{L\varrho}">, all terms depending on the velocity w are on the left hand side. If f has a sufficiently simple formula, w can be calculated.
 * Most formulas of f are valid either for laminar or turbulent flow. Thus a after calculating w the Reynolds number must be checked to validate the application of the formula for the friction factor f.
 
 ## The basic Calculation methods:
@@ -40,9 +39,31 @@
 * Churchill: friction factor for laminar and turbulent flow: https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations
 * Fanning: friction factor for laminar flow: https://en.wikipedia.org/wiki/Fanning_friction_factor
 
-## Methods in PipeFlow.ino:
-* __FrictionFactor < CalcMethod::Fanning>__ : Friction factor due to Fanning for laminar flow, i.e. <img src="https://render.githubusercontent.com/render/math?math=f=\frac{64}{Re}">
-* __FrictionFactor < CalcMethod::Colebrook>__ : Friction factor due to Colebrook for turbulent flow, i.e. the implicit equation <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{\sqrt{f}}= -2 * \log_{10}(\frac{k}{3.7 D} + \frac{2.51}{Re \sqrt{f}})"> will be solved for the friction factor f
+## Methods in PipeFlow.ino
+
+### Fanning friction factor
+
+* Description: Friction factor due to Fanning for laminar flow
+* In Sourcecode: __FrictionFactor < CalcMethod::Fanning>__
+* Formula: <img src="https://render.githubusercontent.com/render/math?math=f=\frac{64}{Re}">
+* Link: [https://en.wikipedia.org/wiki/Fanning_friction_factor](https://en.wikipedia.org/wiki/Fanning_friction_factor)
+
+### Colebrook friction factor
+
+* Description: Friction factor due to Colebrook for turbulent flow
+* In Sourcecode: __FrictionFactor < CalcMethod::Colebrook>__
+* Formula: The implicit equation <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{\sqrt{f}}= -2 * \log_{10}(\frac{k}{3.7 D} ++ \frac{2.51}{Re \sqrt{f}})"> will be solved for the friction factor f
+* Link: [https://de.wikipedia.org/wiki/Rohrreibungszahl](https://de.wikipedia.org/wiki/Rohrreibungszahl)
+
+### Churchill friction factor
+
+* Description: Friction factor due to Churchill for laminar and turbulent flow
+* In Sourcecode: __FrictionFactor < CalcMethod::Churchill>__
+* Formula: <img src="https://render.githubusercontent.com/render/math?math=f=((\frac{8}{Re})^{12} + \frac{1}{(A+B)^{1.5}})^{1/12}"> where 
+  - <img src="https://render.githubusercontent.com/render/math?math=A=(2.457\cdot \ln (\frac{1}{(\frac{7}{Re})^{0.9}}+ 0.27\cdot \frac{k}{D}))^{16}">
+  - <img src="https://render.githubusercontent.com/render/math?math=B=(frac{37530}{Re})^{16}">
+* Link: [https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations](https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations)
+
 * __FrictionFactor < CalcMethod::Churchill>__ : Friction factor due to Churchill for laminar and turbulent flow
 * __PressureDifference < CalcMethod::HagenPoiseuille>__ : Pressure difference due to Hagen-Poiseuille, only for laminar, stationary and fully-developed flow
 * __PressureDifference < CalcMethod::DarcyWeisbach>__ : Pressure difference due to Darcy-Weisbach for laminar and turbulent flow (if mean velocity is used for w)
