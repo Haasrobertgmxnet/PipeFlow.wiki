@@ -6,15 +6,18 @@
 * It cannot be used for Arduino MCUs like AVR ATmega 328, since the code uses classes from the C++ standard library, e.g. std::function.
 * The classes and namespaces defined in codelines 1 to 324 may be also used for C++ desktop applications. For this purpose the setup()- and loop()-functions have to be replaced by a main()-routine.
 * The calculation methods are essentially collected in a namespace (the use of templates requires so) where the data is mainly stored in class.
+* The following formulae are embedded LaTeX expressions. Since the '+' sign is not processed correctly it has been replaced by the '<img src="https://render.githubusercontent.com/render/math?math=\oplus">' sign, i.e. '<img src="https://render.githubusercontent.com/render/math?math=\oplus">' equals '+'.
 
 ## Principal approach
+
 ### Central equation (Darcy-Weisbach)
+
 * Used for laminar and turbulent flow regime
 * <img src="https://render.githubusercontent.com/render/math?math=\Delta p = f \cdot \frac{L}{D} \cdot \varrho \cdot \frac{w^2}{2}">, where:
 * Delta p : pressure difference (pressure unti like Pascal)
 * f : friction factor (dimensionless)
 * L : length of the pipe/length of the pipe part where Delta p is measured (length unit like meter)
-* D : diameter of the pipe (length unit like meter), !!! The dimeter will change, if you use a Venturi pipe for measuring
+* D : diameter of the pipe (length unit like meter), !!! The diameter will change, if you use a Venturi pipe for measuring
 * <img src="https://render.githubusercontent.com/render/math?math=\varrho"> : density of the fluid (density unit like kilograms per cubic meter)
 * w : velocity of the fluid (velocity unit like meters per second)
 
@@ -72,4 +75,38 @@
 * __MeanVelocity < CalcMethod::HagenPoiseuille>__ : Mean velocity due to transfored Hagen-Poiseuille equation for laminar flow
 * __MeanVelocity < CalcMethod::Any>__ : Coupled formulae to cover laminar and turbulent flow
 
+## Two example scenarios
 
+### Scenario 1
+* Given:
+  - Air volume flow dV/dt
+  - All necessary geometry (diameters, length, roughness(material)) of the pipe
+  - Fluid data
+* Unknown: Pressure difference Delta p
+* How the program works:
+  - The velocity w must be calculated from dV/dt by the user.
+  - Calculation of the Reynolds number Re
+  - If Re <= 2300 (flow is assumed to be laminar), Fanning friction factor will be used for calculating f, Darcy-Weidbach formula for Delta p (for Delta p Hagen-Poiseuille would be also possible, if its strong assumptions are fulfilled)
+  - If Re > 2300 (flow is assumed to be turbulent), Churchill friction factor will be used for calculating f, Darcy-Weidbach formula for Delta p (for f Colebrook friction factor would be also possible)
+* Application: Pressure difference alongside a piece of a pipe shall be claculated from volume flow measurements from a sensor shall be calculated 
+
+### Scenario 1
+* Given:
+  - Pressure difference Delta p
+  - All necessary geometry (diameters, length, roughness(material)) of the pipe
+  - Fluid data
+* Unknown: Air volume flow dV/dt
+* How the program works:
+  - The mean velocity is calculated from Delta p via a formula for the turbulent flow regime
+  - The Reynolds number is calculated from the mean velocity.
+  - If Re > 2300 (flow is assumed to be turbulent), the calculation returns this mean velocity
+  - Otherwise, the velocity is calculated from Delta p via a formula for the laminar flow regime
+  - If Re <= 2300 (flow is assumed to be laminar), the calculation returns this velocity
+  - Otherwise, the calculation returns 0
+
+## Software libraries for thermophysical fluid data
+
+The calculation of the Reynolds Number and thus, also that one for friction factor and Delta p depends on the thermophysical data of the streaming gas or liquid, essentially on its viscosity. In the case of liquids, the viscosity strongly depends on the temperature. Some software libraries which provide thermophysical fluid data:
+* NIST/Refprop (proprietary): [https://www.nist.gov/srd/refprop](https://www.nist.gov/srd/refprop)
+* CoolProp (free): [http://www.coolprop.org](http://www.coolprop.org)
+* FluiProp (proprietary): [http://www.asimptote.nl/software/fluidprop](http://www.asimptote.nl/software/fluidprop)
