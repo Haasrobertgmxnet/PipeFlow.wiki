@@ -10,13 +10,13 @@
 ## Principal approach
 ### Central equation (Darcy-Weisbach)
 * Used for laminar and turbulent flow regime
-* <img src="https://render.githubusercontent.com/render/math?math=\Delta p = f \cdot \frac{L}{D} \cdot \varrho \cdot \frac{w^2}{2}">
+* <img src="https://render.githubusercontent.com/render/math?math=\Delta p = f \cdot \frac{L}{D} \cdot \varrho \cdot \frac{w^2}{2}">, where:
 * Delta p = f * L / D * rho * w * w / 2, where:
 * Delta p : pressure difference (pressure unti like Pascal)
 * f : friction factor (dimensionless)
 * L : length of the pipe/length of the pipe part where Delta p is measured (length unit like meter)
 * D : diameter of the pipe (length unit like meter), !!! The dimeter will change, if you use a Venturi pipe for measuring
-* rho : density of the fluid (density unit like kilograms per cubic meter)
+* <img src="https://render.githubusercontent.com/render/math?math=\varrho"> : density of the fluid (density unit like kilograms per cubic meter)
 * w : velocity of the fluid (velocity unit like meters per second)
 
 ### Reynolds number
