@@ -10,6 +10,7 @@
 ## Principal approach
 ### Central equation (Darcy-Weisbach)
 * Used for laminar and turbulent flow regime
+* <img src="https://render.githubusercontent.com/render/math?math=\Delta p = f \cdot \frac{L}{D} \cdot rho \cdot \frac{w^2}{2}">
 * Delta p = f * L / D * rho * w * w / 2, where:
 * Delta p : pressure difference (pressure unti like Pascal)
 * f : friction factor (dimensionless)
