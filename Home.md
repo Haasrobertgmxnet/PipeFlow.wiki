@@ -52,14 +52,14 @@
 
 * Description: Friction factor due to Colebrook for turbulent flow
 * In Sourcecode: __FrictionFactor < CalcMethod::Colebrook>__
-* Formula: The implicit equation <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{\sqrt{f}}= -2 \cdot \log_{10}(k/(3.7\cdot D) + 2.51/(Re \sqrt{f}))"> will be solved for the friction factor f
+* Formula: The implicit equation <img src="https://render.githubusercontent.com/render/math?math=\frac{1}{\sqrt{f}}= -2 \cdot \log_{10}(\frac{k}{3.7\cdot D} \boldsymbol{plus} \frac{2.51}{(Re \sqrt{f}})"> will be solved for the friction factor f
 * Link: [https://de.wikipedia.org/wiki/Rohrreibungszahl](https://de.wikipedia.org/wiki/Rohrreibungszahl)
 
 ### Churchill friction factor
 
 * Description: Friction factor due to Churchill for laminar and turbulent flow
 * In Sourcecode: __FrictionFactor < CalcMethod::Churchill>__
-* Formula: <img src="https://render.githubusercontent.com/render/math?math=f=((8/Re)^{12} + \frac{1}{(A+B)^{1.5}})^{1/12}"> where 
+* Formula: <img src="https://render.githubusercontent.com/render/math?math=f=((\frac{8}{Re})^{12} + \frac{1}{(A+B)^{1.5}})^{1/12}"> where 
   - <img src="https://render.githubusercontent.com/render/math?math=A=(2.457\cdot \ln (\frac{1}{(\frac{7}{Re})^{0.9}}+ 0.27\cdot \frac{k}{D}))^{16}">
   - <img src="https://render.githubusercontent.com/render/math?math=B=(\frac{37530}{Re})^{16}">
 * Link: [https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations](https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations)
