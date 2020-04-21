@@ -6,7 +6,16 @@
 * Churchill: friction factor for laminar and turbulent flow: https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Table_of_Approximations
 * Fanning: friction factor for laminar flow: https://en.wikipedia.org/wiki/Fanning_friction_factor
 
-# The Methods én detail and their Application
+# A principal Note on Airway Calculation
+
+* The flow through airways is always _compressible_; nevertheless often incompressible calculation methods are used.
+* Incompressible airway flow may assumed, if
+  - The Mach number Ma of the airway flow is far below one (Ma << 1), e.g. for application of Bernoulli's theorem Ma < 0.3 must be met, and
+  - the time scale for airway flow is much greater then the ratio of airway length vs Mach number.
+* Following A. T. Schmitt in "Gekoppelte 1D-3D-Simulation der oszillierenden
+Strömungen in einem idealisierten Bronchialbaum" both conditions are met in case of airway flow.
+
+# The Methods en détail and their Application
 
 ## Central equation (Darcy-Weisbach)
 
